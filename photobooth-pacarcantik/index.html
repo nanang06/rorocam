@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>RoroCam — Happy Birthday Roro ✨</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="bg-[#F4F7FA] text-[#1E293B] min-h-screen flex flex-col">
+    <!-- Navbar -->
+    <header
+      class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30"
+    >
+      <div
+        class="max-w-6xl mx-auto px-4 h-14 sm:h-16 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-2.5">
+          <div
+            class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#5B7C99] text-white flex items-center justify-center font-bold text-sm shadow-sm"
+          >
+            RC
+          </div>
+          <div>
+            <h1
+              class="font-bold text-base sm:text-lg tracking-tight text-slate-800 leading-none"
+            >
+              RoroCam
+            </h1>
+            <p
+              class="text-[10px] sm:text-[11px] text-[#5B7C99] font-medium mt-0.5"
+            >
+              Happy Birthday Roro ✨
+            </p>
+          </div>
+        </div>
+
+        <!-- Stepper -->
+        <div
+          class="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-semibold"
+        >
+          <span
+            id="badge-step-1"
+            class="px-2.5 py-1 rounded-full bg-[#5B7C99] text-white"
+            >1. Frame</span
+          >
+          <span class="text-slate-300">→</span>
+          <span
+            id="badge-step-2"
+            class="px-2.5 py-1 rounded-full bg-slate-200 text-slate-500"
+            >2. Foto</span
+          >
+          <span class="text-slate-300">→</span>
+          <span
+            id="badge-step-3"
+            class="px-2.5 py-1 rounded-full bg-slate-200 text-slate-500"
+            >3. Hasil</span
+          >
+        </div>
+
+        <button
+          id="btn-reset-all"
+          class="text-xs font-semibold text-slate-500 hover:text-rose-500 transition"
+        >
+          Reset
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+      <!-- STEP 1: GALERI FRAME ALA FUNCAM -->
+      <section id="step-1" class="max-w-4xl mx-auto space-y-6">
+        <div class="text-center space-y-1.5">
+          <span
+            class="inline-block px-3 py-1 rounded-full bg-[#E6EEF5] text-[#4A6B88] text-xs font-semibold"
+          >
+            Special Birthday Edition
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">
+            Pilih Frame Favoritmu, Roro! 🎂
+          </h2>
+          <p class="text-slate-500 text-xs sm:text-sm">
+            Pilih desain frame di bawah ini atau upload desain frame kamu
+            sendiri.
+          </p>
+        </div>
+
+        <!-- Grid Galeri Frame Bawaan -->
+        <div
+          id="frame-gallery"
+          class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4"
+        >
+          <!-- Di-render otomatis oleh JS dari daftar FRAMES -->
+        </div>
+
+        <!-- Upload Custom Frame Sendiri -->
+        <div
+          class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4"
+        >
+          <div class="text-center sm:text-left">
+            <h3 class="font-bold text-slate-800 text-sm">
+              Punya Desain Frame Sendiri?
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Upload gambar frame (PNG, JPG, WEBP) dan pilih model layout-nya.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <select
+              id="custom-slot-count"
+              class="text-xs border border-slate-200 rounded-xl px-3 py-2.5 bg-slate-50 font-semibold text-slate-700"
+            >
+              <option value="double-3">Double Strip (3x Foto → 6 Slot)</option>
+              <option value="3">Single Strip (3 Slot Foto)</option>
+              <option value="4">Single Strip (4 Slot Foto)</option>
+            </select>
+            <label
+              class="px-4 py-2.5 rounded-xl bg-[#E6EEF5] hover:bg-[#D5E3F0] text-[#3B5B78] text-xs font-semibold cursor-pointer transition"
+            >
+              <span id="custom-frame-label">+ Upload Frame</span>
+              <input
+                type="file"
+                id="input-custom-frame"
+                accept="image/*"
+                class="hidden"
+              />
+            </label>
+          </div>
+        </div>
+
+        <div class="flex justify-center pt-1">
+          <button
+            id="btn-to-step-2"
+            class="w-full sm:w-auto px-10 py-3.5 rounded-xl bg-[#5B7C99] hover:bg-[#496782] text-white font-semibold shadow-md transition"
+          >
+            Lanjut Ambil Foto (<span id="selected-slot-info">3</span>x Foto) →
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 2: KAMERA LIVE / UPLOAD GALERI DENGAN LIVE PREVIEW FRAME -->
+      <section
+        id="step-2"
+        class="hidden grid lg:grid-cols-12 gap-6 items-start"
+      >
+        <!-- Kolom Kiri: Kamera / Upload -->
+        <div
+          class="lg:col-span-7 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-4"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex bg-slate-100 p-1 rounded-xl text-xs font-semibold">
+              <button
+                id="tab-camera"
+                class="px-3.5 py-1.5 rounded-lg bg-white text-[#4A6B88] shadow-sm"
+              >
+                📷 Kamera
+              </button>
+              <button
+                id="tab-upload"
+                class="px-3.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-700"
+              >
+                🖼️ Galeri
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2 text-xs">
+              <button
+                id="btn-switch-cam"
+                title="Ganti Kamera Depan/Belakang (HP)"
+                class="px-2.5 py-1 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50"
+              >
+                🔄 Balik
+              </button>
+              <label
+                class="flex items-center gap-1 text-slate-600 cursor-pointer"
+              >
+                <input
+                  type="checkbox"
+                  id="toggle-mirror"
+                  checked
+                  class="accent-[#5B7C99]"
+                />
+                Mirror
+              </label>
+              <select
+                id="select-timer"
+                class="border border-slate-200 rounded-lg px-2 py-1 text-slate-700 bg-white"
+              >
+                <option value="0">0s</option>
+                <option value="3" selected>3s</option>
+                <option value="5">5s</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Viewport Kamera dengan Panduan Bingkai Tengah -->
+          <div
+            id="camera-view"
+            class="relative w-full aspect-[4/3] bg-slate-900 rounded-xl overflow-hidden flex items-center justify-center"
+          >
+            <video
+              id="video-feed"
+              autoplay
+              playsinline
+              class="w-full h-full object-cover scale-x-[-1]"
+            ></video>
+
+            <!-- Panduan Area Potong Sesuai Rasio Slot Frame -->
+            <div
+              id="crop-guide-box"
+              class="pointer-events-none absolute border-2 border-dashed border-white/80 rounded-lg shadow-[0_0_0_9999px_rgba(0,0,0,0.35)] flex items-end justify-center pb-2"
+            >
+              <span
+                class="bg-black/50 text-white text-[10px] px-2 py-0.5 rounded-full"
+              >
+                Posisikan wajah di dalam kotak
+              </span>
+            </div>
+
+            <div
+              id="countdown-overlay"
+              class="hidden absolute inset-0 bg-black/40 flex items-center justify-center text-white text-7xl font-bold z-10"
+            >
+              3
+            </div>
+            <div
+              id="flash-overlay"
+              class="pointer-events-none absolute inset-0 bg-white opacity-0 transition-opacity duration-200 z-20"
+            ></div>
+          </div>
+
+          <!-- Area Upload Galeri -->
+          <div
+            id="upload-view"
+            class="hidden aspect-[4/3] border-2 border-dashed border-[#9DB4C8] rounded-xl bg-[#F8FAFC] flex flex-col items-center justify-center p-6 text-center"
+          >
+            <p class="font-semibold text-slate-700 text-sm">
+              Pilih Foto dari Galeri HP / Laptop
+            </p>
+            <p class="text-xs text-slate-500 mt-1 mb-4">
+              Pilih langsung hingga <span id="upload-max-hint">3</span> foto
+              sekaligus.
+            </p>
+            <label
+              class="px-5 py-2.5 rounded-xl bg-[#5B7C99] hover:bg-[#496782] text-white text-xs font-semibold cursor-pointer transition"
+            >
+              Pilih Foto
+              <input
+                type="file"
+                id="input-gallery-photos"
+                accept="image/*"
+                multiple
+                class="hidden"
+              />
+            </label>
+          </div>
+
+          <!-- Tombol Jepret -->
+          <div
+            id="camera-controls"
+            class="flex items-center justify-between pt-1"
+          >
+            <span id="slot-counter" class="text-xs font-semibold text-slate-600"
+              >Foto 0 / 3</span
+            >
+            <div class="flex gap-2">
+              <button
+                id="btn-auto-session"
+                class="px-3.5 py-2.5 rounded-xl bg-[#E6EEF5] hover:bg-[#D5E3F0] text-[#3B5B78] text-xs font-semibold transition"
+              >
+                ⚡ Foto Otomatis
+              </button>
+              <button
+                id="btn-capture"
+                class="px-5 py-2.5 rounded-xl bg-[#5B7C99] hover:bg-[#496782] text-white text-xs sm:text-sm font-semibold shadow-sm transition"
+              >
+                📸 Jepret
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Live Preview Hasil Masuk ke Dalam Frame! -->
+        <div
+          class="lg:col-span-5 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-4"
+        >
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-slate-800 text-sm">
+              Preview Langsung di Frame
+            </h3>
+            <button
+              id="btn-clear-photos"
+              class="text-xs text-rose-500 hover:underline font-medium"
+            >
+              Ulangi Foto
+            </button>
+          </div>
+
+          <!-- Thumbnail Slot + Live Preview Canvas -->
+          <div class="grid grid-cols-12 gap-3 items-start">
+            <div id="slots-container" class="col-span-5 space-y-2"></div>
+            <div
+              class="col-span-7 bg-slate-50 p-2 rounded-xl border border-slate-200 flex justify-center"
+            >
+              <canvas
+                id="live-preview-canvas"
+                class="max-h-[340px] w-auto rounded shadow-sm"
+              ></canvas>
+            </div>
+          </div>
+
+          <!-- Filter & Ucapan (Untuk Frame Template Polos) -->
+          <div class="space-y-2.5 pt-1 border-t border-slate-100">
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label
+                  class="block text-[11px] font-semibold text-slate-600 mb-1"
+                  >Filter Foto</label
+                >
+                <select
+                  id="select-filter"
+                  class="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg bg-white"
+                >
+                  <option value="none">Normal</option>
+                  <option value="soft-blue">Soft Aesthetic Blue</option>
+                  <option value="vintage">Warm Vintage</option>
+                  <option value="bw">Black & White</option>
+                </select>
+              </div>
+              <div id="caption-wrapper">
+                <label
+                  class="block text-[11px] font-semibold text-slate-600 mb-1"
+                  >Teks Ucapan</label
+                >
+                <input
+                  type="text"
+                  id="input-caption"
+                  value="Happy Birthday, Roro!"
+                  class="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg"
+                />
+              </div>
+            </div>
+          </div>
+
+          <button
+            id="btn-generate"
+            class="w-full py-3 rounded-xl bg-[#4A6B88] hover:bg-[#3A5670] text-white text-sm font-semibold shadow-md transition"
+          >
+            Selesai & Lihat Hasil ✨
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 3: HASIL AKHIR & DOWNLOAD -->
+      <section
+        id="step-3"
+        class="hidden max-w-4xl mx-auto grid md:grid-cols-12 gap-6 sm:gap-8 items-center"
+      >
+        <div
+          class="md:col-span-6 flex justify-center bg-white p-5 rounded-2xl border border-slate-200 shadow-sm"
+        >
+          <canvas
+            id="result-canvas"
+            class="max-h-[70vh] w-auto rounded-lg shadow-md"
+          ></canvas>
+        </div>
+
+        <div class="md:col-span-6 space-y-4">
+          <span
+            class="inline-block px-3 py-1 rounded-full bg-[#E6EEF5] text-[#4A6B88] text-xs font-semibold"
+          >
+            Siap Disimpan!
+          </span>
+          <h2 class="text-2xl font-bold text-slate-800">
+            Happy Birthday, Roro! 🎉
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+            Fotomu sudah terpasang pas di dalam bingkai. Kamu bisa menggeser
+            posisi foto di dalam bingkai atau mengacak ulang urutan strip kanan
+            sebelum mengunduh hasilnya.
+          </p>
+
+          <!-- Fine-tuning Posisi Foto di Dalam Lubang Bingkai -->
+          <div
+            class="bg-white p-4 rounded-xl border border-slate-200 space-y-3"
+          >
+            <p class="text-xs font-bold text-slate-700">
+              Atur Posisi Foto di Dalam Bingkai (Opsional)
+            </p>
+            <div>
+              <label class="text-[11px] text-slate-500"
+                >Zoom / Skala Foto</label
+              >
+              <input
+                type="range"
+                id="range-zoom"
+                min="1"
+                max="1.4"
+                step="0.02"
+                value="1"
+                class="w-full accent-[#5B7C99]"
+              />
+            </div>
+            <div>
+              <label class="text-[11px] text-slate-500"
+                >Geser Fokus Wajah (Atas / Bawah)</label
+              >
+              <input
+                type="range"
+                id="range-pan-y"
+                min="-0.3"
+                max="0.3"
+                step="0.02"
+                value="0"
+                class="w-full accent-[#5B7C99]"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5 pt-2">
+            <button
+              id="btn-download"
+              class="flex-1 py-3.5 px-5 rounded-xl bg-[#5B7C99] hover:bg-[#496782] text-white text-sm font-semibold shadow-md transition"
+            >
+              ⬇️ Simpan Foto (PNG)
+            </button>
+            <button
+              id="btn-shuffle-right"
+              class="hidden py-3.5 px-4 rounded-xl bg-[#E6EEF5] hover:bg-[#D5E3F0] text-[#3B5B78] text-sm font-semibold transition"
+            >
+              🎲 Acak Kanan
+            </button>
+            <button
+              id="btn-back-edit"
+              class="py-3.5 px-4 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-semibold transition"
+            >
+              ← Edit Lagi
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
